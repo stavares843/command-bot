@@ -1,0 +1,14 @@
+{
+  "issue": {
+    "number": 7
+  },
+  "comment": {
+    "id": 42,
+    "body": "/deploy prod",
+    "author_association": "MEMBER",
+    "user": {
+      "login": "someone",
+      "type": "User"
+    }
+  }
+}

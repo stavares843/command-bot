@@ -1,0 +1,14 @@
+{
+  "issue": {
+    "number": 7
+  },
+  "comment": {
+    "id": 42,
+    "body": "/link $(touch pwned) `touch pwned`",
+    "author_association": "COLLABORATOR",
+    "user": {
+      "login": "someone",
+      "type": "User"
+    }
+  }
+}

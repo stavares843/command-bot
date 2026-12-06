@@ -1,0 +1,14 @@
+{
+  "issue": {
+    "number": 7
+  },
+  "comment": {
+    "id": 42,
+    "body": "/link please",
+    "author_association": "OWNER",
+    "user": {
+      "login": "someone",
+      "type": "User"
+    }
+  }
+}

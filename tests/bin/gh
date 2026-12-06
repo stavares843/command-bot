@@ -1,0 +1,4 @@
+#!/usr/bin/env bash
+# Fake gh: records each call, one argument per line, then a separator.
+printf '%s\n' "$@" >>"$GH_LOG"
+echo "--" >>"$GH_LOG"

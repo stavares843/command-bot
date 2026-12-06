@@ -1,0 +1,26 @@
+name: Command bot
+
+on:
+  issue_comment:
+    types: [created]
+
+permissions: {}
+
+jobs:
+  command:
+    # Only start a runner for comments that look like a command.
+    if: startsWith(github.event.comment.body, '/')
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      issues: write
+      pull-requests: write
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: ./
+        with:
+          commands: |
+            /link [test](https://github.com/stavares843/command-bot/blob/main/test.md)
+            /help Available commands: `/link`, `/help`

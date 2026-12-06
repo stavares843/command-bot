@@ -32,7 +32,7 @@ jobs:
       issues: write
       pull-requests: write
     steps:
-      - uses: stavares843/command-bot@main
+      - uses: stavares843/command-bot@v1
         with:
           commands: |
             /link [docs](https://example.com/docs)

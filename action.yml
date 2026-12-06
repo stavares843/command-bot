@@ -1,0 +1,37 @@
+name: Command Bot
+description: Reply to slash commands in issue and pull request comments
+author: stavares843
+branding:
+  icon: message-square
+  color: purple
+
+inputs:
+  commands:
+    description: >
+      One command per line: the command, a space, then the reply body (markdown).
+      Example: "/link [docs](https://example.com)"
+    required: true
+  allowed-associations:
+    description: Comma separated author_association values allowed to run commands
+    required: false
+    default: OWNER,MEMBER,COLLABORATOR
+  github-token:
+    description: Token used to post reactions and replies
+    required: false
+    default: ${{ github.token }}
+
+outputs:
+  command:
+    description: The command that was run, empty if none
+    value: ${{ steps.run.outputs.command }}
+
+runs:
+  using: composite
+  steps:
+    - id: run
+      shell: bash
+      env:
+        GH_TOKEN: ${{ inputs.github-token }}
+        INPUT_COMMANDS: ${{ inputs.commands }}
+        INPUT_ALLOWED_ASSOCIATIONS: ${{ inputs.allowed-associations }}
+      run: bash "$GITHUB_ACTION_PATH/entrypoint.sh"
